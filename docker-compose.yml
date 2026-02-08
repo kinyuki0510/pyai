@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: pyai_postgres
+    environment:
+      POSTGRES_USER: pyai_user
+      POSTGRES_PASSWORD: pyai_password
+      POSTGRES_DB: pyai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pyai_user -d pyai_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - pyai_network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pyai_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@pyai.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - pyai_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  pyai_network:
+    driver: bridge
