@@ -205,3 +205,25 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# ===== Project specific =====
+
+# Node.js (frontend)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Database data (Docker volumes)
+postgres_data/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp / logs
+*.log
+/tmp/
